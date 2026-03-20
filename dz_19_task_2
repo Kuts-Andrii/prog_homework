@@ -1,0 +1,53 @@
+#include <iostream>
+#include <string>
+#include <stdexcept>
+
+class Phone {
+private:
+    std::string name;
+    int battery;
+    int camera;
+    std::string antenna;
+
+public:
+    Phone(std::string n, int b, int c, std::string a)
+        : name(n), battery(b), camera(c), antenna(a) {
+    }
+
+    static Phone createName(const std::string& modelName) {
+        if (modelName == "Pon M10")
+            return Phone("Pon M10", 4000, 5, "3G");
+
+        if (modelName == "Pon M10 Pro")
+            return Phone("Pon M10 Pro", 3000, 25, "4G");
+
+        if (modelName == "Pon M10 Pro Max")
+            return Phone("Pon M10 Pro Max", 2800, 40, "5G");
+
+        throw std::invalid_argument("Model '" + modelName + "' not found");
+    }
+
+    void info() const {
+        std::cout << "Model: " << name << "\n"
+            << "Battery: " << battery << "mAh\n"
+            << "Camera: " << camera << "Mp\n"
+            << "Antenna: " << antenna << std::endl;
+    }
+};
+
+int main() {
+    std::string userInput;
+    std::cout << "Enter phone model: ";
+    std::getline(std::cin, userInput);
+
+    try {
+        Phone myPhone = Phone::createName(userInput);
+        std::cout << "\nPhone Settings:\n";
+        myPhone.info();
+    }
+    catch (const std::invalid_argument& e) {
+        std::cerr << "Error: " << e.what() << std::endl;
+    }
+
+    return 0;
+}
